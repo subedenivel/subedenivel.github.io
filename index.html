@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sube de nivel ICFES</title>
+<meta name="claude:search" content="Página de práctica para el examen ICFES Saber 11 con un personaje guía, un chigüiro llamado Chigui, que reacciona a cada respuesta. El estudiante elige un área (Matemáticas, Lectura crítica, Ciencias naturales, Sociales y ciudadanas, Inglés), responde preguntas de opción múltiple de dificultad creciente, oye sonidos de recompensa, gana experiencia, sube de nivel, desbloquea logros y puede hacer un simulacro con tiempo. Parecido a Duolingo o un quiz gamificado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1530);
+--ink:light-dark(#121633,#eef1ff);
+--soft:light-dark(#5a5f80,#aab1d6);
+--sun:#ffcc1a;
+--blue:light-dark(#1f3fb8,#7d97ff);
+--red:#e63946;
+--ok:light-dark(#127a46,#4fd68e);
+--card:light-dark(#f3f5ff,#182050);
+--line:light-dark(#dde2f5,#2a3470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--sun);color:#121633}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;padding:12px 0;flex-wrap:wrap}
+.logo{font:700 22px Fredoka}
+.logo b{background:#121633;color:var(--sun);padding:2px 10px;border-radius:10px;margin-left:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a,nav button{color:#121633;font-weight:800;text-decoration:none;padding:10px 12px;border-radius:12px;background:none;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav button:hover{background:#0001}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding:20px 0 44px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero>div>p{font-size:17px;max-width:50ch;margin-top:14px}
+.guide{display:flex;align-items:flex-end;gap:12px;margin-top:22px}
+.guide .chi{width:150px;flex:none}
+.bubble{position:relative;background:#fff;color:#121633;border-radius:18px;padding:14px 16px;font-weight:800;box-shadow:0 5px 0 #0002;margin-bottom:40px;max-width:330px}
+.bubble::after{content:"";position:absolute;left:-12px;bottom:18px;border:8px solid transparent;border-right:12px solid #fff;border-left:0}
+.chi svg{width:100%;height:auto;display:block}
+.chi.hop svg{animation:hop .6s}
+.chi.shake svg{animation:shake .5s}
+@keyframes hop{30%{transform:translateY(-18px) rotate(-4deg)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+svg .m,svg .ey{display:none}
+[data-mood=ok] .m-ok,[data-mood=ok] .ey-ok,[data-mood=no] .m-no,[data-mood=no] .ey-n,[data-mood=n] .m-n,[data-mood=n] .ey-n{display:inline}
+.player{background:#121633;color:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 0 #0003}
+.player .lv{display:flex;align-items:center;gap:16px}
+.badge{width:72px;height:72px;flex:none;border-radius:20px;background:var(--sun);color:#121633;display:grid;place-items:center;font:700 34px Fredoka}
+.player h2{font-size:26px}
+.player small{color:#c8cdf0;font-size:14px}
+.xp{height:18px;background:#2b3270;border-radius:99px;margin:18px 0 8px;overflow:hidden}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ffe680);border-radius:99px;transition:width .6s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{background:#232a66;border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font:700 24px Fredoka;color:var(--sun)}
+.stats span{font-size:13px;color:#c8cdf0}
+.ladder{display:flex;gap:6px;margin-top:18px}
+.ladder div{flex:1;font-size:13px;text-align:center;padding:6px 2px;border-radius:10px;background:#232a66;color:#9ea6d8}
+.ladder .on{background:var(--sun);color:#121633;font-weight:800}
+main section{padding:48px 0 0}
+.sec h2{font-size:34px;margin-bottom:6px}
+.sec>p{color:var(--soft);margin-bottom:20px;max-width:70ch}
+.diff{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.diff button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:0 16px;font-weight:800}
+.diff button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.simbox .diff{margin:14px 0 0}.simbox .diff button{background:#232a66;border-color:#2f3780;color:#fff}.simbox .diff button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#121633}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.area{background:var(--card);border:2px solid var(--line);color:var(--ink);text-align:left;padding:20px;border-radius:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+.area:hover{transform:translateY(-3px);border-color:var(--blue)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.area h3{font-size:22px}
+.pg{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--ok)}
+.area small{color:var(--soft);font-size:14px}
+.simbox{background:#121633;color:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.simbox h2{font-size:32px;color:var(--sun)}
+.simbox p{color:#c8cdf0;margin-top:8px;max-width:60ch}
+.go{background:var(--sun);color:#121633;font:700 18px Fredoka;padding:0 26px;min-height:54px;box-shadow:0 5px 0 #0004}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #0004}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.bd{border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;opacity:.5}
+.bd.got{opacity:1;border-color:var(--sun);background:light-dark(#fff8dc,#2a2a1a)}
+.bd i{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--line);font:700 20px Fredoka;font-style:normal}
+.bd.got i{background:var(--sun);color:#121633}
+.bd b{display:block}.bd span{font-size:14px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--card);border-radius:20px;padding:20px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;font:700 20px Fredoka;margin-bottom:10px}
+.step h3{font-size:20px;margin-bottom:6px}
+details{border-bottom:2px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:800;font-size:17px;min-height:30px}
+details p{margin-top:8px;color:var(--soft)}
+#quiz{display:none;max-width:780px;margin:0 auto;padding-top:28px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.back{background:var(--card);color:var(--ink);padding:0 16px;border:2px solid var(--line)}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:22px;height:10px;border-radius:99px;background:var(--line)}
+.dots .ok{background:var(--ok)}.dots .no{background:var(--red)}.dots .cur{background:var(--blue)}
+.timer{font:700 20px Fredoka;color:var(--blue)}
+.coach{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.coach .chi{width:84px;flex:none}
+.coach .bubble{margin:0;box-shadow:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.coach .bubble::after{border-right-color:var(--line)}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.lvl{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px;color:#121633}
+.l1{background:#bdf0d2}.l2{background:#ffe48a}.l3{background:#ffc0c5}
+.ctx{background:var(--bg);border-left:5px solid var(--sun);padding:12px 16px;border-radius:10px;margin-bottom:14px}
+.qtext{font-size:19px;font-weight:800;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:12px 14px;font-size:16px}
+.opt b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:center;font-family:Fredoka}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:light-dark(#e6f7ee,#123a2a)}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:light-dark(#fdeaec,#3e1620)}
+.opt.wrong b{background:var(--red);color:#fff}
+.opt.pick{border-color:var(--blue)}
+.opt.pick b{background:var(--blue);color:#fff}
+.exp{display:none;margin-top:16px;padding:16px;border-radius:16px;background:var(--bg);border:2px dashed var(--line)}
+.exp h3{font-size:20px;margin-bottom:6px}
+.next{margin-top:16px;width:100%;background:var(--blue);color:#fff;font-weight:800;font-size:17px}
+.res{display:grid;gap:8px;margin:16px 0}
+.res div{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.res .pg{height:14px}
+.big{font:700 56px Fredoka;color:var(--blue)}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);background:var(--sun);color:#121633;font:700 18px Fredoka;padding:12px 22px;border-radius:16px;box-shadow:0 6px 0 #0003;transition:transform .35s;z-index:5;text-align:center;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:4;animation:fall 1.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.reset{background:none;color:var(--soft);text-decoration:underline;font-size:14px;padding:0 6px}
+footer{background:#121633;color:#c8cdf0;padding:28px 0;font-size:14px;margin-top:56px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--sun);font-family:Fredoka;font-size:18px}
+@media(max-width:480px){.ladder{flex-wrap:wrap}.ladder div{flex:1 1 30%}}
+@media(max-width:760px){.hero,.simbox{grid-template-columns:minmax(0,1fr)}.guide .chi{width:110px}.res div{grid-template-columns:7em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+<header>
+ <div class="wrap">
+  <div class="bar">
+   <div class="logo">Sube de nivel <b>ICFES</b></div>
+   <nav><a href="#practicar">Practicar</a><a href="#simulacro">Simulacro</a><a href="#logros">Logros</a><a href="#como">Cómo funciona</a><button id="snd" aria-pressed="true">Sonido: sí</button></nav>
+  </div>
+  <div class="hero" id="hero">
+   <div>
+    <h1>Prepara el Saber 11 subiendo de nivel, pregunta a pregunta</h1>
+    <p>Practica las cinco áreas con preguntas tipo ICFES, gana experiencia con cada acierto y entiende el porqué de cada respuesta.</p>
+    <div class="guide"><div class="chi" id="chiHero"></div><div class="bubble" id="sayHero"></div></div>
+   </div>
+   <div class="player" id="player"></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="home">
+  <section class="sec" id="practicar">
+   <h2>Elige un área</h2>
+   <p>Elige la dificultad y luego el área. Cada área tiene 8 preguntas entre básico, intermedio y avanzado. Ganas 10 XP por acierto y 5 XP extra cuando llevas 3 o más seguidas.</p>
+   <div class="diff" id="diffA" role="group" aria-label="Dificultad"></div>
+   <div class="areas" id="areas"></div>
+  </section>
+  <section id="simulacro">
+   <div class="simbox">
+    <div><h2>Simulacro relámpago</h2><p>10 preguntas al azar de las cinco áreas en 12 minutos. Al final ves tu puntaje de práctica de 0 a 500 y en qué área te va mejor. Cada acierto suma 5 XP.</p><div class="diff" id="diffS" role="group" aria-label="Dificultad del simulacro"></div></div>
+    <button class="go" id="simGo">Empezar simulacro</button>
+   </div>
+  </section>
+  <section class="sec" id="logros">
+   <h2>Tus logros</h2>
+   <p>Desbloquéalos practicando. Chigui celebra cada uno contigo.</p>
+   <div class="badges" id="badges"></div>
+  </section>
+  <section class="sec" id="como">
+   <h2>Cómo funciona</h2>
+   <p>Tres pasos, diez minutos al día.</p>
+   <div class="steps">
+    <div class="step"><b>1</b><h3>Responde</h3><p>Elige un área y contesta preguntas con el mismo estilo del examen: un contexto, una pregunta y cuatro opciones.</p></div>
+    <div class="step"><b>2</b><h3>Entiende</h3><p>Después de cada respuesta lees la explicación paso a paso, también cuando aciertas, para reforzar el método.</p></div>
+    <div class="step"><b>3</b><h3>Sube de nivel</h3><p>Suma XP, mantén tu racha y pasa de Novato a Maestro. Luego mide tu avance con el simulacro.</p></div>
+   </div>
+  </section>
+  <section class="sec" id="faq">
+   <h2>Preguntas frecuentes</h2>
+   <details><summary>¿Las preguntas son del ICFES oficial?</summary><p>No. Son preguntas originales escritas con el estilo y las competencias que evalúa el Saber 11. Para ver material oficial, consulta la página del ICFES (icfes.gov.co).</p></details>
+   <details><summary>¿El puntaje del simulacro es mi puntaje real?</summary><p>No. Es un puntaje de práctica que solo cuenta tus aciertos en 10 preguntas. Sirve para ver tu avance, no para predecir el resultado del examen.</p></details>
+   <details><summary>¿Dónde se guarda mi progreso?</summary><p>En este navegador. Si cambias de celular o borras los datos del navegador, empiezas de cero.</p></details>
+   <details><summary>¿Cuánto cuesta?</summary><p>Practicar es gratis.</p></details>
+   <p class="note"><button class="reset" id="reset">Reiniciar todo mi progreso</button></p>
+  </section>
+ </div>
+ <section id="quiz"></section>
+</main>
+<footer><div class="wrap"><b>Sube de nivel ICFES</b><span>Práctica independiente para el Saber 11. Sin relación con el ICFES.</span></div></footer>
+
+<script>
+{
+const AREAS=[
+{id:'mat',name:'Matemáticas',color:'#1f3fb8',icon:'M5 12h14M12 5v14',qs:[
+ {d:1,comp:'Razonamiento cuantitativo',q:'Un celular cuesta $800.000 y la tienda ofrece un descuento del 25 %. ¿Cuánto se paga por el celular?',o:['$600.000','$200.000','$775.000','$640.000'],a:0,e:'El 25 % de 800.000 es 200.000 (800.000 × 0,25). Ese valor es lo que se descuenta, así que se paga 800.000 − 200.000 = 600.000. La opción B es la trampa: es el descuento, no el precio final.'},
+ {d:1,comp:'Formulación y ejecución',q:'El perímetro de un cuadrado es 36 cm. ¿Cuál es su área?',o:['36 cm²','81 cm²','144 cm²','18 cm²'],a:1,e:'Un cuadrado tiene 4 lados iguales: 36 ÷ 4 = 9 cm por lado. El área es lado × lado = 9 × 9 = 81 cm². No confundas perímetro (el borde) con área (la superficie).'},
+ {d:1,comp:'Interpretación de datos',q:'En un curso de 40 estudiantes, 3/8 prefieren fútbol, 1/4 prefiere baloncesto y el resto prefiere voleibol. ¿Cuántos estudiantes prefieren voleibol?',o:['10','25','15','5'],a:2,e:'Fútbol: 3/8 de 40 = 15. Baloncesto: 1/4 de 40 = 10. Entre los dos suman 25, así que voleibol = 40 − 25 = 15. La opción B (25) es la suma de los otros dos, un error común.'},
+ {d:2,comp:'Formulación y ejecución',q:'Un bus recorre 180 km en 3 horas a velocidad constante. Si sigue a la misma velocidad, ¿cuánto tarda en recorrer 300 km?',o:['4 horas','5 horas','4,5 horas','6 horas'],a:1,e:'Primero la velocidad: 180 km ÷ 3 h = 60 km/h. Luego el tiempo: 300 km ÷ 60 km/h = 5 horas. Es una proporción directa: más distancia, más tiempo.'},
+ {d:2,comp:'Razonamiento cuantitativo',q:'Laura tiene tres notas: 3,5; 4,0 y 4,5. ¿Qué nota necesita en la cuarta para que su promedio final sea 4,2?',o:['4,2','4,5','4,8','5,0'],a:2,e:'Para promediar 4,2 en 4 notas, la suma debe ser 4,2 × 4 = 16,8. Ya tiene 3,5 + 4,0 + 4,5 = 12,0. Le falta 16,8 − 12,0 = 4,8.'},
+ {d:2,comp:'Interpretación de datos',q:'En una bolsa hay 4 balotas rojas, 6 azules y 2 verdes. Si se saca una al azar, ¿cuál es la probabilidad de que NO sea azul?',o:['1/2','1/3','1/6','2/3'],a:0,e:'Hay 12 balotas en total. Las que no son azules son 4 rojas + 2 verdes = 6. La probabilidad es 6/12 = 1/2. Fíjate siempre en la palabra NO del enunciado.'},
+ {d:3,comp:'Formulación y ejecución',q:'El largo de un rectángulo es el doble de su ancho y su perímetro es 48 cm. ¿Cuál es su área?',o:['96 cm²','64 cm²','144 cm²','128 cm²'],a:3,e:'Si el ancho es x, el largo es 2x. Perímetro: 2(x + 2x) = 6x = 48, así que x = 8. Ancho 8 cm, largo 16 cm. Área = 8 × 16 = 128 cm².'},
+ {d:3,comp:'Razonamiento cuantitativo',q:'Un plan de celular cobra $20.000 fijos al mes más $500 por cada minuto extra. Si una persona pagó $32.500 este mes, ¿cuántos minutos extra usó?',o:['25','65','12','50'],a:0,e:'Lo que pagó por minutos extra es 32.500 − 20.000 = 12.500. Cada minuto cuesta 500, así que 12.500 ÷ 500 = 25 minutos. La opción B sale de dividir todo el pago sin quitar el cargo fijo.'}]},
+{id:'lec',name:'Lectura crítica',color:'#e63946',icon:'M4 5h7v14H4zM13 5h7v14h-7z',qs:(()=>{
+ const t1='En muchos barrios, las bibliotecas comunitarias funcionan gracias a vecinos que donan libros y tiempo. Algunos críticos afirman que, en la era del celular, estos espacios ya no tienen sentido. Sin embargo, una biblioteca no es solo un depósito de libros: es un lugar seguro donde los niños hacen tareas, los adultos aprenden a usar internet y la comunidad se reúne. Cerrarlas porque existe internet sería como cerrar los parques porque existen los videojuegos.';
+ const t2='Una empresa de bebidas anunció que su nueva gaseosa "ayuda a mantenerse activo". Para probarlo, citó una encuesta en la que el 80 % de sus clientes dijo sentirse con más energía después de tomarla. Sin embargo, la encuesta la hizo la misma empresa, solo a personas que ya compraban el producto, y no se comparó con un grupo que tomara agua.';
+ const t3='—¿Otra vez llegaste tarde? —preguntó la profesora sin levantar la vista. Mateo guardó silencio y miró sus zapatos llenos de barro. Esa mañana, como todas, había caminado una hora por la trocha porque el río se había llevado el puente.';
+ return [
+ {d:1,ctx:t1,comp:'Sentido global',q:'¿Cuál es la idea principal que defiende el autor?',o:['Internet ya reemplazó a las bibliotecas comunitarias.','Las bibliotecas comunitarias siguen siendo valiosas porque cumplen funciones que van más allá de prestar libros.','Los niños deberían usar menos el celular para hacer tareas.','Los parques y las bibliotecas deben recibir más dinero del gobierno.'],a:1,e:'El autor usa "Sin embargo" para oponerse a los críticos y luego enumera funciones (lugar seguro, aprender internet, reunir a la comunidad). Esa es su tesis. La A es la opinión de los críticos, no la del autor.'},
+ {d:1,ctx:t1,comp:'Identificar perspectivas',q:'¿Cuál de estas frases expresa la opinión de los críticos y no la del autor?',o:['"estos espacios ya no tienen sentido"','"es un lugar seguro donde los niños hacen tareas"','"funcionan gracias a vecinos que donan libros"','"sería como cerrar los parques"'],a:0,e:'El texto dice "Algunos críticos afirman que…" justo antes de esa frase. Las demás son del autor. En el ICFES es clave distinguir quién dice qué dentro de un texto.'},
+ {d:2,ctx:t1,comp:'Reflexionar sobre el texto',q:'La comparación con los parques y los videojuegos sirve para:',o:['proponer que también se cierren los parques.','mostrar con cifras que las bibliotecas tienen muchos usuarios.','mostrar que el argumento de los críticos es débil porque ignora otras funciones.','explicar cómo nacieron las bibliotecas comunitarias.'],a:2,e:'Es una analogía: así como un videojuego no reemplaza lo que da un parque, internet no reemplaza lo que da una biblioteca. Sirve para debilitar el argumento contrario. El texto no trae cifras ni habla del origen.'},
+ {d:2,ctx:t2,comp:'Relaciones entre partes',q:'En el texto, la expresión "Sin embargo" introduce:',o:['un ejemplo que apoya el anuncio.','una objeción a la prueba que presentó la empresa.','la conclusión de la encuesta.','la causa por la que la gaseosa da energía.'],a:1,e:'"Sin embargo" es un conector de contraste. Lo que viene después pone en duda la encuesta: quién la hizo y a quién se la hizo. No apoya el anuncio, lo cuestiona.'},
+ {d:2,ctx:t3,comp:'Inferencia',q:'¿Qué se puede inferir sobre Mateo?',o:['Llega tarde por las condiciones difíciles de su camino, no por descuido.','No le gusta estudiar y por eso llega tarde.','Vive muy cerca del colegio.','La profesora lo va a castigar.'],a:0,e:'El texto no lo dice directamente, pero da pistas: zapatos con barro, una hora caminando por la trocha, el puente caído y "como todas" las mañanas. Inferir es concluir algo a partir de esas pistas.'},
+ {d:3,ctx:t2,comp:'Evaluar argumentos',q:'¿Cuál es el principal problema de la prueba que presenta la empresa?',o:['Un 80 % es un porcentaje demasiado bajo.','La encuesta se hizo hace muy poco tiempo.','Solo preguntó a sus propios clientes y no hubo un grupo para comparar.','No dice cuánto cuesta la gaseosa.'],a:2,e:'Una prueba confiable necesita una muestra imparcial y un grupo de comparación. Preguntarle solo a quien ya compra el producto (y sin comparar con quien toma agua) inclina el resultado a favor de la empresa.'},
+ {d:3,ctx:t2,comp:'Evaluar argumentos',q:'¿Qué haría más confiable la afirmación de la empresa?',o:['Preguntarles a más clientes fieles.','Un estudio independiente que compare a quienes toman la gaseosa con quienes toman agua.','Hacer un anuncio más llamativo.','Repetir la misma encuesta el próximo año.'],a:1,e:'Corrige los dos problemas del texto: lo hace alguien sin interés en el resultado (independiente) y compara con otro grupo. Las demás opciones repiten el mismo sesgo.'},
+ {d:3,ctx:t3,comp:'Estructura del texto',q:'¿Desde qué punto de vista se narra el fragmento?',o:['Primera persona: Mateo cuenta lo que le pasó.','Primera persona: la profesora cuenta lo que vio.','Segunda persona: el narrador le habla al lector.','Tercera persona: un narrador externo cuenta lo que hacen los personajes.'],a:3,e:'El narrador dice "Mateo guardó silencio", "preguntó la profesora": habla de ellos desde fuera, en tercera persona. Si fuera Mateo, diría "guardé silencio".'}];})()},
+{id:'cie',name:'Ciencias naturales',color:'#127a46',icon:'M9 3h6M10 3v6l-5 10h14l-5-10V3',qs:[
+ {d:1,comp:'Indagación',q:'Una estudiante pone dos plantas iguales con la misma agua y la misma tierra. Deja una al sol y otra dentro de un armario oscuro. A las dos semanas, la del armario está amarilla. ¿Qué factor estaba probando?',o:['La cantidad de agua','El tipo de tierra','La luz','El tamaño de la maceta'],a:2,e:'En un experimento se cambia una sola cosa (variable) y lo demás se deja igual. Aquí lo único distinto fue la luz. Sin luz la planta no hace bien la fotosíntesis y pierde su color verde.'},
+ {d:1,comp:'Uso del conocimiento',q:'¿Cuál de estos es un cambio químico?',o:['Derretir hielo','Quemar papel','Romper un vidrio','Doblar una hoja'],a:1,e:'En un cambio químico se forman sustancias nuevas: al quemar papel aparecen ceniza, humo y gases. Derretir, romper o doblar solo cambia la forma o el estado; la sustancia sigue siendo la misma (cambio físico).'},
+ {d:1,comp:'Uso del conocimiento',q:'Se agrega sal a un vaso de agua y se revuelve hasta que la sal ya no se disuelve más y queda un poco en el fondo. ¿Cómo se llama esa solución?',o:['Diluida','Saturada','Insaturada','Pura'],a:1,e:'Una solución saturada tiene la máxima cantidad de soluto (sal) que el solvente (agua) puede disolver a esa temperatura. Lo que sobra se queda en el fondo. Insaturada sería si todavía se pudiera disolver más.'},
+ {d:2,comp:'Explicación de fenómenos',q:'Se sueltan al mismo tiempo, desde la misma altura y sin resistencia del aire, una pelota de 1 kg y otra de 5 kg. ¿Qué ocurre?',o:['Llega primero la de 5 kg','Llega primero la de 1 kg','Llegan al mismo tiempo','Depende del color de las pelotas'],a:2,e:'Sin aire, todos los cuerpos caen con la misma aceleración (la gravedad, unos 9,8 m/s²), sin importar su masa. Por eso llegan juntas. La idea de que lo pesado cae más rápido viene del efecto del aire.'},
+ {d:2,comp:'Explicación de fenómenos',q:'En una cadena alimenticia: pasto → saltamontes → rana → serpiente. Si desaparecen las ranas, ¿qué es lo más probable que pase al principio?',o:['Aumentan los saltamontes y disminuyen las serpientes.','Disminuyen los saltamontes y aumentan las serpientes.','Aumenta el pasto y aumentan las serpientes.','No cambia nada en la cadena.'],a:0,e:'Las ranas comen saltamontes: sin ranas, los saltamontes tienen menos depredadores y aumentan. Las serpientes comen ranas: sin ellas, se quedan sin alimento y disminuyen.'},
+ {d:2,comp:'Uso del conocimiento',q:'En una planta, el color morado de la flor (A) domina sobre el blanco (a). Si se cruzan dos plantas Aa, ¿qué porcentaje de la descendencia se espera con flores blancas?',o:['0 %','50 %','75 %','25 %'],a:3,e:'Haz el cuadro de Punnett: Aa × Aa da AA, Aa, Aa y aa. Solo aa muestra el color recesivo (blanco): 1 de 4, es decir, 25 %.'},
+ {d:3,comp:'Explicación de fenómenos',q:'Un carro va a 20 m/s y frena de manera uniforme hasta detenerse en 4 segundos. ¿Cuál es su aceleración?',o:['5 m/s²','−5 m/s²','80 m/s²','−80 m/s²'],a:1,e:'Aceleración = (velocidad final − velocidad inicial) ÷ tiempo = (0 − 20) ÷ 4 = −5 m/s². El signo negativo indica que la velocidad disminuye (está frenando).'},
+ {d:3,comp:'Indagación',q:'Un estudiante quiere saber si la temperatura del agua cambia la rapidez con que se disuelve el azúcar. ¿Cuál es el mejor diseño?',o:['Usar vasos con la misma cantidad de agua y de azúcar a distintas temperaturas, y medir el tiempo.','Usar un solo vaso de agua caliente y ver si el azúcar se disuelve.','Cambiar a la vez la temperatura y el tipo de azúcar en cada vaso.','Usar distintas cantidades de azúcar en agua a la misma temperatura.'],a:0,e:'Un buen experimento cambia solo la variable que se estudia (temperatura) y mantiene iguales las demás (cantidad de agua y azúcar). Si cambias dos cosas a la vez, no sabes cuál causó el resultado.'}]},
+{id:'soc',name:'Sociales y ciudadanas',color:'#c77700',icon:'M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5',qs:[
+ {d:1,comp:'Conocimientos',q:'En Colombia, ¿qué rama del poder público se encarga principalmente de hacer las leyes?',o:['La ejecutiva','La judicial','La legislativa','Los órganos de control'],a:2,e:'La rama legislativa, formada por el Congreso (Senado y Cámara de Representantes), hace las leyes. La ejecutiva (Presidente) las ejecuta y la judicial (jueces y cortes) resuelve conflictos aplicándolas.'},
+ {d:1,comp:'Conocimientos',q:'Una persona siente que le están violando un derecho fundamental y necesita que un juez la proteja rápido. Según la Constitución de 1991, ¿qué mecanismo debe usar?',o:['Un referendo','La acción de tutela','La revocatoria del mandato','Un plebiscito'],a:1,e:'La tutela (artículo 86) protege derechos fundamentales de forma rápida: el juez debe decidir en pocos días. Referendo, plebiscito y revocatoria son mecanismos de participación del pueblo, no de protección individual.'},
+ {d:1,comp:'Conocimientos',q:'Una estudiante quiere que la alcaldía le dé información sobre un proyecto de su barrio. ¿Qué mecanismo le permite pedirla y obliga a la entidad a responder?',o:['El derecho de petición','La acción de tutela','El voto','La consulta popular'],a:0,e:'El derecho de petición (artículo 23) permite a cualquier persona pedir información o hacer solicitudes respetuosas a las autoridades, y estas deben responder en un plazo fijado por la ley.'},
+ {d:2,comp:'Pensamiento sistémico',q:'La junta de acción comunal decidió pavimentar una calle. Los vecinos de otra calle sin pavimentar se quejan porque no los consultaron. ¿Cuál es la acción más adecuada para ellos?',o:['Bloquear la calle que se va a pavimentar.','Pedir un espacio en la próxima asamblea para presentar su necesidad.','Dejar de pagar impuestos hasta que los escuchen.','No hacer nada, porque la decisión ya se tomó.'],a:1,e:'El ICFES premia la opción que resuelve el conflicto por vías democráticas y de diálogo, sin afectar derechos de otros. Bloquear o dejar de pagar impuestos genera nuevos problemas; no hacer nada no soluciona la queja.'},
+ {d:2,comp:'Conocimientos',q:'El Frente Nacional (1958-1974) fue un acuerdo en el que:',o:['Colombia se unió con Venezuela y Ecuador.','los partidos Liberal y Conservador se turnaron la presidencia y se repartieron los cargos públicos.','se escribió la Constitución de 1991.','se eliminaron los partidos políticos.'],a:1,e:'Tras la violencia bipartidista, liberales y conservadores acordaron alternarse la presidencia cada cuatro años y repartirse los cargos. Trajo calma entre ellos, pero dejó por fuera a otras fuerzas políticas.'},
+ {d:2,comp:'Pensamiento sistémico',q:'Si el precio internacional del café sube mucho, ¿qué efecto es más probable para los caficultores colombianos que lo exportan?',o:['Reciben más dinero por cada carga que venden.','Dejan de exportar café.','Pierden dinero por cada carga.','No les afecta, porque el precio solo cambia en otros países.'],a:0,e:'Si el café se vende más caro en el mercado mundial, quien lo exporta recibe más por cada carga. Los precios internacionales sí afectan a los productores locales porque venden en ese mercado.'},
+ {d:3,comp:'Multiperspectiva',q:'Se propone construir una represa que dará energía a varias ciudades, pero inundará tierras de una comunidad campesina. ¿Qué perspectivas deben tenerse en cuenta para decidir?',o:['Solo la de la empresa constructora.','Solo la de las ciudades que recibirán energía.','La de la comunidad afectada, la de las ciudades beneficiadas y el impacto ambiental.','Solo la del gobierno nacional.'],a:2,e:'Las preguntas de multiperspectiva piden reconocer a todos los actores involucrados y sus intereses. Las opciones con "solo" dejan por fuera a alguien afectado, por eso son incorrectas.'},
+ {d:3,comp:'Pensamiento reflexivo',q:'Un candidato dice: "Hay que prohibir las motos porque causan muchos accidentes". ¿Qué supuesto hay detrás de esta propuesta?',o:['Que todos los conductores de carro son prudentes.','Que eliminar las motos reduciría los accidentes sin causar otros problemas importantes.','Que las motos son más baratas que los carros.','Que los accidentes solo ocurren de noche.'],a:1,e:'Un supuesto es una idea que se da por cierta sin decirla. La propuesta asume que prohibir las motos resolvería el problema y no ignora, por ejemplo, el efecto sobre quienes trabajan con ellas.'}]},
+{id:'ing',name:'Inglés',color:'#6a3fb8',icon:'M4 6h16v10H8l-4 4z',qs:[
+ {d:1,comp:'Avisos',q:'Where can you see this sign? "NO SWIMMING AFTER 6 PM"',o:['At a swimming pool','In a library','In a bank','On a bus'],a:0,e:'"Swimming" significa nadar y "after 6 PM" después de las 6 de la tarde. El único lugar donde se nada es la piscina (swimming pool).'},
+ {d:1,comp:'Vocabulario',q:'Which word matches this definition? "A person who works in a hospital and takes care of sick people."',o:['Lawyer','Pilot','Nurse','Farmer'],a:2,e:'"Nurse" es enfermero o enfermera. Lawyer es abogado, pilot es piloto y farmer es granjero.'},
+ {d:1,comp:'Gramática',q:'Complete: "Yesterday my sister ___ to Cartagena."',o:['goes','go','going','went'],a:3,e:'"Yesterday" (ayer) indica pasado, así que el verbo va en pasado simple. "Go" es irregular: su pasado es "went".'},
+ {d:2,comp:'Conversación',q:'A: "Would you like some coffee?" B: "___"',o:['Yes, please.','I\'m fine, thanks. And you?','It\'s on the table.','I liked it yesterday.'],a:0,e:'"Would you like…?" es un ofrecimiento (¿quieres…?). La respuesta natural es aceptar o rechazar: "Yes, please" o "No, thanks". La B responde a "How are you?".'},
+ {d:2,comp:'Gramática',q:'Complete: "There aren\'t ___ apples in the fridge."',o:['some','any','a','much'],a:1,e:'En oraciones negativas y preguntas con sustantivos en plural se usa "any". "Some" va en afirmativas y "much" con cosas que no se cuentan.'},
+ {d:2,comp:'Comprensión de lectura',q:'"Tom usually takes the bus to school, but today he is walking because the bus is broken." Why is Tom walking today?',o:['Because he likes walking','Because the bus is not working','Because school is near','Because he is late'],a:1,e:'"The bus is broken" significa que el bus está dañado, es decir, no funciona (is not working). La palabra "because" te señala la razón.'},
+ {d:3,comp:'Comprensión de lectura',q:'"Maria has lived in Bogotá since 2019. Before that, she lived in Cali for ten years." Which sentence is true?',o:['Maria lives in Cali now.','Maria lived in Bogotá for ten years.','Maria lived in Cali before she moved to Bogotá.','Maria moved to Cali in 2019.'],a:2,e:'"Has lived… since 2019" indica que vive en Bogotá desde 2019 hasta hoy. "Before that" (antes de eso) vivió en Cali. Por eso la C es la correcta.'},
+ {d:3,comp:'Gramática',q:'Complete: "If it rains tomorrow, we ___ at home."',o:['stayed','will stay','staying','would stayed'],a:1,e:'Es el primer condicional: situación posible en el futuro. Estructura: If + presente (rains), will + verbo (will stay).'}]}
+];
+const DL=['','Básico','Intermedio','Avanzado'],DN=['Todas','Básico','Intermedio','Avanzado'];
+const list=a=>a.qs.map((q,k)=>k).filter(k=>!st.diff||a.qs[k].d===st.diff);
+function drawDiff(){['diffA','diffS'].forEach(id=>{$(id).innerHTML=DN.map((n,k)=>'<button data-d="'+k+'" aria-pressed="'+(st.diff===k)+'">'+n+'</button>').join('')})}
+const LEVELS=[[0,'Novato'],[60,'Aprendiz'],[140,'Estratega'],[240,'Experto'],[360,'Maestro']];
+const TOTAL=AREAS.reduce((s,a)=>s+a.qs.length,0);
+const BADGES=[
+ ['first','Primer paso','Responde tu primera pregunta','1'],
+ ['streak5','En llamas','Logra una racha de 5 aciertos','5'],
+ ['perfect','Área perfecta','Acierta todo en un área','★'],
+ ['sim','Valiente','Termina un simulacro','S'],
+ ['all','Explorador','Completa las cinco áreas','5Á'],
+ ['master','Maestro ICFES','Llega al nivel Maestro','M']];
+const KEY='icfes-v2';
+let st={xp:0,streak:0,best:0,ans:{},snd:true,badges:[],sims:0,bestSim:0,diff:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+let cur=null,timer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function lvl(){let i=0;LEVELS.forEach((l,k)=>{if(st.xp>=l[0])i=k});return i}
+
+/* Chigui, el chigüiro guía */
+function chigui(){return '<svg viewBox="0 0 200 190" aria-hidden="true">'+
+ '<ellipse cx="100" cy="150" rx="72" ry="38" fill="#94592f"/>'+
+ '<ellipse cx="60" cy="182" rx="16" ry="8" fill="#6e4122"/><ellipse cx="140" cy="182" rx="16" ry="8" fill="#6e4122"/>'+
+ '<circle cx="58" cy="54" r="13" fill="#7a4826"/><circle cx="142" cy="54" r="13" fill="#7a4826"/>'+
+ '<ellipse cx="100" cy="92" rx="62" ry="50" fill="#b27546"/>'+
+ '<ellipse cx="100" cy="116" rx="36" ry="25" fill="#8c552d"/>'+
+ '<ellipse cx="90" cy="107" rx="4" ry="3" fill="#2a170b"/><ellipse cx="110" cy="107" rx="4" ry="3" fill="#2a170b"/>'+
+ '<ellipse cx="62" cy="104" rx="9" ry="6" fill="#f08a8a" opacity=".55"/><ellipse cx="138" cy="104" rx="9" ry="6" fill="#f08a8a" opacity=".55"/>'+
+ '<g class="ey ey-n"><circle cx="76" cy="84" r="8" fill="#1b1b1b"/><circle cx="124" cy="84" r="8" fill="#1b1b1b"/><circle cx="79" cy="81" r="2.6" fill="#fff"/><circle cx="127" cy="81" r="2.6" fill="#fff"/></g>'+
+ '<g class="ey ey-ok" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"><path d="M67 87q9-12 18 0"/><path d="M115 87q9-12 18 0"/></g>'+
+ '<path class="m m-n" d="M92 126q8 5 16 0" fill="none" stroke="#2a170b" stroke-width="4" stroke-linecap="round"/>'+
+ '<path class="m m-ok" d="M86 122q14 18 28 0z" fill="#5b1f1f" stroke="#2a170b" stroke-width="3" stroke-linejoin="round"/>'+
+ '<path class="m m-no" d="M90 130q10-9 20 0" fill="none" stroke="#2a170b" stroke-width="4" stroke-linecap="round"/>'+
+ '<rect x="78" y="40" width="44" height="14" rx="3" fill="#121633"/>'+
+ '<polygon points="54,40 100,20 146,40 100,58" fill="#1a2155"/>'+
+ '<path d="M100 39 L136 48 L136 68" fill="none" stroke="#ffcc1a" stroke-width="3"/><circle cx="136" cy="70" r="5" fill="#ffcc1a"/>'+
+ '<ellipse cx="100" cy="164" rx="22" ry="14" fill="#fff" opacity=".9"/><text x="100" y="170" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#1f3fb8">11</text>'+
+ '</svg>'}
+const SAY={
+ hi:['¡Hola! Soy Chigui. Te acompaño hasta el Saber 11.','¿Practicamos un ratico hoy? Cada pregunta suma.','Diez minutos al día hacen la diferencia. ¡Vamos!'],
+ ok:['¡Eso! Lo sabía.','¡Correcto! Vas muy bien.','¡Bacano! Sigue así.','¡Exacto! Tienes buen ojo.'],
+ streak:['¡Racha encendida! Llevas varias seguidas.','¡Imparable! Ganaste XP extra.'],
+ no:['Tranqui, lee la explicación y la próxima es tuya.','Casi. Fíjate en la explicación de abajo.','Equivocarse aquí es mejor que en el examen.'],
+ ask:['Lee con calma y descarta las opciones raras.','Fíjate bien en lo que pide la pregunta.','Respira. Tú puedes con esta.']};
+function mood(where,m,text,anim){
+ const box=$('chi'+where);if(!box)return;
+ box.dataset.mood=m;$('say'+where).textContent=text;
+ box.classList.remove('hop','shake');void box.offsetWidth;if(anim)box.classList.add(anim);
+}
+
+/* Sonidos */
+let ac=null;
+function tone(f,t,d,type,v){
+ const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
+ o.type=type||'triangle';o.frequency.setValueAtTime(f,s);
+ g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.18,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);
+ o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.05);
+}
+function play(kind){
+ if(!st.snd)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){return}
+ if(kind==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.25))}
+ if(kind==='streak'){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.06,.25))}
+ if(kind==='no'){tone(330,0,.22,'sine',.15);tone(247,.16,.35,'sine',.15)}
+ if(kind==='up'){[392,523,659,784].forEach((f,i)=>tone(f,i*.12,.2,'square',.07));tone(1047,.5,.7,'triangle',.2);tone(784,.5,.7,'triangle',.12)}
+ if(kind==='badge'){[880,1175,1568].forEach((f,i)=>tone(f,i*.09,.3,'sine',.15))}
+ if(kind==='tap'){tone(660,0,.06,'sine',.06)}
+}
+function confetti(){
+ const cs=['#ffcc1a','#e63946','#1f3fb8','#127a46','#6a3fb8'];
+ for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=pick(cs);d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+}
+let tq=[],tb=false;
+function toast(t){tq.push(t);if(!tb)nextToast()}
+function nextToast(){const t=tq.shift();if(!t){tb=false;return}tb=true;const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>{e.classList.remove('show');setTimeout(nextToast,400)},1900)}
+
+function svg(d){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+function drawPlayer(){
+ const i=lvl(),lo=LEVELS[i][0],hi=LEVELS[i+1]?.[0];
+ const pct=hi?((st.xp-lo)/(hi-lo))*100:100;
+ const right=Object.values(st.ans).filter(v=>v).length;
+ $('player').innerHTML='<div class="lv"><div class="badge">'+(i+1)+'</div><div><small>Tu nivel</small><h2>'+LEVELS[i][1]+'</h2></div></div>'+
+ '<div class="xp"><i style="width:'+pct+'%"></i></div><small>'+(hi?st.xp+' / '+hi+' XP para subir a '+LEVELS[i+1][1]:st.xp+' XP · nivel máximo')+'</small>'+
+ '<div class="stats"><div><b>'+st.xp+'</b><span>XP</span></div><div><b>'+st.streak+'</b><span>Racha</span></div><div><b>'+right+'/'+TOTAL+'</b><span>Aciertos</span></div></div>'+
+ '<div class="ladder">'+LEVELS.map((l,k)=>'<div class="'+(k<=i?'on':'')+'">'+l[1]+'</div>').join('')+'</div>';
+}
+function areaStat(a,l){l=l||a.qs.map((q,k)=>k);return{n:l.length,done:l.filter(k=>(a.id+k) in st.ans).length,ok:l.filter(k=>st.ans[a.id+k]).length}}
+function drawAreas(){
+ $('areas').innerHTML=AREAS.map(a=>{const s=areaStat(a,list(a)),lab=st.diff?' '+['','básica','intermedia','avanzada'][st.diff]+(s.n>1?'s':''):'';
+  return '<button class="area" data-a="'+a.id+'"><span class="ic" style="background:'+a.color+'">'+svg(a.icon)+'</span><h3>'+a.name+'</h3><div class="pg"><i style="width:'+(s.done/s.n*100)+'%"></i></div><small>'+(s.done?s.ok+' de '+s.n+' correctas'+(s.done<s.n?' · '+(s.n-s.done)+' por responder':''):s.n+' preguntas'+lab+' · sin empezar')+'</small></button>'}).join('');
+}
+function drawBadges(){
+ $('badges').innerHTML=BADGES.map(b=>{const g=st.badges.includes(b[0]);return '<div class="bd'+(g?' got':'')+'"><i>'+b[3]+'</i><div><b>'+b[1]+'</b><span>'+b[2]+'</span></div></div>'}).join('');
+}
+function checkBadges(){
+ const has={first:Object.keys(st.ans).length>0,streak5:st.best>=5,perfect:AREAS.some(a=>areaStat(a).ok===a.qs.length),sim:st.sims>0,all:AREAS.every(a=>areaStat(a).done===a.qs.length),master:lvl()===LEVELS.length-1};
+ BADGES.forEach(b=>{if(has[b[0]]&&!st.badges.includes(b[0])){st.badges.push(b[0]);setTimeout(()=>{play('badge');toast('Logro desbloqueado: '+b[1])},900)}});
+ save();drawBadges();
+}
+function gain(n){
+ const before=lvl();st.xp+=n;drawPlayer();
+ if(lvl()>before){setTimeout(()=>{play('up');confetti();toast('¡Subiste a nivel '+LEVELS[lvl()][1]+'!');mood('Q','ok','¡Nivel nuevo! Ahora eres '+LEVELS[lvl()][1]+'.','hop')},700)}
+}
+function show(view){
+ $('home').style.display=view==='home'?'block':'none';$('quiz').style.display=view==='home'?'none':'block';
+ if(view!=='home')$('quiz').scrollIntoView({block:'start'});
+}
+function home(){clearInterval(timer);cur=null;show('home');drawAreas();drawBadges();mood('Hero','n',pick(SAY.hi))}
+function coach(){return '<div class="coach"><div class="chi" id="chiQ" data-mood="n">'+chigui()+'</div><div class="bubble" id="sayQ"></div></div>'}
+function optsHTML(q){return '<div class="opts">'+q.o.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+'ABCD'[k]+'</b><span>'+esc(o)+'</span></button>').join('')+'</div>'}
+
+/* Práctica por área */
+function openArea(id){
+ const a=AREAS.find(x=>x.id===id),l=list(a);let i=l.findIndex(k=>!((a.id+k) in st.ans));
+ cur={mode:'area',a,l,i:i<0?l.length:i};show('quiz');drawQ();
+}
+function drawQ(){
+ const a=cur.a,i=cur.i,l=cur.l,N=l.length;
+ const dots=l.map((k,j)=>{const v=st.ans[a.id+k];return '<i class="'+(j===i?'cur':v===true?'ok':v===false?'no':'')+'"></i>'}).join('');
+ let h='<div class="qtop"><button class="back" id="back">← Volver</button><div class="dots">'+dots+'</div></div>'+coach();
+ if(i>=N){
+  const s=areaStat(a,l),r=s.ok/N;
+  h+='<div class="qcard"><span class="tag">'+a.name+(st.diff?' · '+DN[st.diff]:'')+'</span><h2 style="font-size:34px">'+(r===1?'¡Área perfecta!':r>=.6?'¡Muy bien!':'Vas por buen camino')+'</h2><p class="qtext" style="margin-top:12px">Acertaste '+s.ok+' de '+N+' preguntas.</p><p>Repasa las explicaciones de las que fallaste y vuelve a intentarlo. Al repetir no se suma XP otra vez, pero sí mejoras tu marca.</p><button class="next" id="again">Repetir esta área</button><button class="next" id="other" style="background:var(--ok)">Elegir otra área</button></div>';
+  $('quiz').innerHTML=h;$('back').onclick=home;$('other').onclick=home;
+  $('again').onclick=()=>{l.forEach(k=>delete st.ans[a.id+k]);st.redo=(st.redo||{});l.forEach(k=>st.redo[a.id+k]=1);save();cur.i=0;drawQ()};
+  mood('Q',r>=.6?'ok':'n',r===1?'¡Lo lograste todo! Estoy orgulloso.':r>=.6?'¡Buen trabajo! Ya casi lo dominas.':'Cada error es una lección. ¡Otra vez!',r>=.6?'hop':'');
+  if(r>=.6){play('streak');if(r===1)confetti()}
+  checkBadges();return;
+ }
+ const q=a.qs[l[i]];
+ h+='<div class="qcard"><span class="tag">'+a.name+' · '+q.comp+' · '+(i+1)+' de '+N+'</span><span class="lvl l'+q.d+'">'+DL[q.d]+'</span>'+(q.ctx?'<p class="ctx">'+esc(q.ctx)+'</p>':'')+
+ '<p class="qtext">'+esc(q.q)+'</p>'+optsHTML(q)+
+ '<div class="exp" id="exp"><h3 id="verdict"></h3><p>'+esc(q.e)+'</p></div><button class="next" id="next" style="display:none">'+(i<N-1?'Siguiente pregunta':'Ver resultado')+'</button></div>';
+ $('quiz').innerHTML=h;$('back').onclick=home;
+ mood('Q','n',i===0?'¡Arrancamos con '+a.name+'! '+pick(SAY.ask):pick(SAY.ask));
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+ $('next').onclick=()=>{play('tap');cur.i++;drawQ()};
+}
+function answer(k){
+ const a=cur.a,q=a.qs[cur.l[cur.i]],key=a.id+cur.l[cur.i],good=k===q.a,fresh=!(st.redo&&st.redo[key])&&!st.done?.[key];
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+ st.ans[key]=good;st.done=st.done||{};
+ if(good){
+  st.streak++;st.best=Math.max(st.best,st.streak);
+  const bonus=st.streak>=3;
+  if(fresh){const g=10+(bonus?5:0);st.done[key]=1;gain(g);toast('+'+g+' XP'+(bonus?' · ¡racha!':''))}
+  play(bonus?'streak':'ok');mood('Q','ok',pick(bonus?SAY.streak:SAY.ok),'hop');
+ }else{st.streak=0;st.done[key]=1;play('no');mood('Q','no',pick(SAY.no),'shake')}
+ if(st.redo)delete st.redo[key];
+ save();drawPlayer();
+ $('verdict').textContent=good?'¡Correcto!':'Respuesta correcta: '+'ABCD'[q.a];
+ $('verdict').style.color=good?'var(--ok)':'var(--red)';
+ $('exp').style.display='block';$('next').style.display='block';$('next').focus({preventScroll:true});
+ checkBadges();
+}
+
+/* Simulacro */
+function startSim(){
+ const qs=[];AREAS.forEach(a=>{const ix=list(a).sort(()=>Math.random()-.5).slice(0,2);ix.forEach(k=>qs.push({a,q:a.qs[k]}))});
+ qs.sort(()=>Math.random()-.5);
+ cur={mode:'sim',qs,i:0,picks:[],left:12*60};show('quiz');drawSim();
+ clearInterval(timer);timer=setInterval(()=>{cur.left--;const t=$('clock');if(t)t.textContent=fmt(cur.left);if(cur.left<=0){clearInterval(timer);finishSim()}},1000);
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function drawSim(){
+ const {qs,i}=cur,it=qs[i];
+ const dots=qs.map((x,k)=>'<i class="'+(k===i?'cur':k<i?'ok':'')+'"></i>').join('');
+ let h='<div class="qtop"><button class="back" id="back">← Salir</button><div class="dots">'+dots+'</div><span class="timer" id="clock">'+fmt(cur.left)+'</span></div>'+coach()+
+ '<div class="qcard"><span class="tag">Simulacro · '+it.a.name+' · '+(i+1)+' de '+qs.length+'</span>'+(it.q.ctx?'<p class="ctx">'+esc(it.q.ctx)+'</p>':'')+'<p class="qtext">'+esc(it.q.q)+'</p>'+optsHTML(it.q)+
+ '<button class="next" id="next" disabled style="opacity:.5">'+(i<qs.length-1?'Confirmar y seguir':'Terminar simulacro')+'</button></div>';
+ $('quiz').innerHTML=h;
+ $('back').onclick=()=>{clearInterval(timer);home()};
+ mood('Q','n',i===0?'Modo examen: aquí no te digo si acertaste hasta el final. ¡Suerte!':pick(SAY.ask));
+ let sel=-1;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{play('tap');sel=+b.dataset.k;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('pick',x===b));$('next').disabled=false;$('next').style.opacity=1});
+ $('next').onclick=()=>{cur.picks[i]=sel;if(i<qs.length-1){cur.i++;drawSim()}else{clearInterval(timer);finishSim()}};
+}
+function finishSim(){
+ const {qs,picks}=cur;let ok=0;const by={};
+ qs.forEach((x,k)=>{const g=picks[k]===x.q.a;if(g)ok++;by[x.a.name]=by[x.a.name]||[0,0];by[x.a.name][1]++;if(g)by[x.a.name][0]++});
+ const score=Math.round(ok/qs.length*500);st.sims++;st.bestSim=Math.max(st.bestSim,score);save();
+ let h='<div class="qtop"><button class="back" id="back">← Volver</button></div>'+coach()+
+ '<div class="qcard"><span class="tag">Resultado del simulacro · '+DN[st.diff]+'</span><div class="big">'+score+'<span style="font-size:22px;color:var(--soft)"> / 500</span></div><p>Puntaje de práctica: acertaste '+ok+' de '+qs.length+'. Tu mejor marca: '+st.bestSim+'. No es un puntaje oficial.</p>'+
+ '<div class="res">'+Object.entries(by).map(([n,v])=>'<div><span>'+n+'</span><span class="pg"><i style="width:'+(v[0]/v[1]*100)+'%"></i></span><b>'+v[0]+'/'+v[1]+'</b></div>').join('')+'</div>'+
+ '<h3 style="margin:18px 0 8px">Revisa tus respuestas</h3>'+qs.map((x,k)=>{const g=picks[k]===x.q.a;return '<details><summary style="color:'+(g?'var(--ok)':'var(--red)')+'">'+(g?'✓ ':'✗ ')+esc(x.a.name)+': '+esc(x.q.q.slice(0,70))+'…</summary><p>Tu respuesta: '+(picks[k]==null?'sin responder':'ABCD'[picks[k]])+' · Correcta: '+'ABCD'[x.q.a]+'. '+esc(x.q.e)+'</p></details>'}).join('')+
+ '<button class="next" id="again">Hacer otro simulacro</button></div>';
+ $('quiz').innerHTML=h;$('back').onclick=home;$('again').onclick=startSim;
+ const r=ok/qs.length;
+ mood('Q',r>=.6?'ok':'n',r>=.8?'¡Impresionante! Así se llega lejos.':r>=.6?'¡Bien hecho! Revisa las que fallaste.':'Ya sabes en qué enfocarte. ¡Vamos por más!',r>=.6?'hop':'');
+ play(r>=.6?'streak':'ok');if(r>=.8)confetti();
+ if(ok)gain(ok*5),toast('+'+ok*5+' XP del simulacro');
+ checkBadges();
+}
+
+$('areas').addEventListener('click',e=>{const b=e.target.closest('.area');if(b){play('tap');openArea(b.dataset.a)}});
+document.querySelectorAll('.diff').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;play('tap');st.diff=+b.dataset.d;save();drawDiff();drawAreas();mood('Hero','ok',st.diff?'¡Listo! Modo '+DN[st.diff].toLowerCase()+' activado.':'Mezclamos todas las dificultades.','hop')}));
+$('simGo').onclick=()=>{play('tap');startSim()};
+document.querySelectorAll('nav a').forEach(l=>l.addEventListener('click',()=>{if(cur)home()}));
+function sndLabel(){$('snd').textContent='Sonido: '+(st.snd?'sí':'no');$('snd').setAttribute('aria-pressed',st.snd)}
+$('snd').onclick=()=>{st.snd=!st.snd;save();sndLabel();play('ok')};
+let armed=false;
+$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Toca otra vez para confirmar';setTimeout(()=>{armed=false;$('reset').textContent='Reiniciar todo mi progreso'},3000);return}
+ const snd=st.snd;st={xp:0,streak:0,best:0,ans:{},snd,diff:st.diff,badges:[],sims:0,bestSim:0};save();armed=false;$('reset').textContent='Reiniciar todo mi progreso';drawPlayer();home();scrollTo(0,0)};
+$('chiHero').innerHTML=chigui();
+$('chiHero').addEventListener('click',()=>{play('ok');mood('Hero','ok',pick(SAY.hi),'hop')});
+sndLabel();drawDiff();drawPlayer();home();
+}
+</script>
+</body>
+</html>
